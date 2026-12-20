@@ -76,7 +76,7 @@ public class CourierCreateTest {
     }
 
     @Test
-    @Description("Без пароля создать курьера нельзя")
+    @Description("Без логина создать курьера нельзя")
     public void cannotCreateCourierWithoutLogin() {
         createCourierWithoutLogin(password, firstName)
                 .then()
@@ -86,7 +86,7 @@ public class CourierCreateTest {
     //Пошли шаги ко всему этому чуду
 
 
-    @Step("Создать курьера с логином(login)")
+    @Step("Создать курьера с логином {login}")
     private Response createCourier(String login, String password, String firstName) {
         Map<String, String> body = new HashMap<>();
         body.put("login", login);
@@ -100,7 +100,7 @@ public class CourierCreateTest {
                 .post(Config.COURIER_PATH);
     }
 
-    @Step("Создать курьера без пароля(password)")
+    @Step("Создать курьера без пароля {password}")
     private Response createCourierWithoutPassword(String login, String firstName) {
         Map<String, String> body = new HashMap<>();
         body.put("login", login);
@@ -113,7 +113,7 @@ public class CourierCreateTest {
                 .post(Config.COURIER_PATH);
     }
 
-    @Step("Создать курьера без логина(login)")
+    @Step("Создать курьера без логина {login}")
     private Response createCourierWithoutLogin(String password, String firstName) {
         Map<String, String> body = new HashMap<>();
         body.put("password", password);
@@ -144,7 +144,7 @@ public class CourierCreateTest {
         return null;
     }
 
-    @Step("Удалить курьера с id")
+    @Step("Удалить курьера с id {id}")
     private void deleteCourier(Integer id) {
         given()
                 .header("Content-type", "application/json")

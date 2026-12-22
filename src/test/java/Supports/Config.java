@@ -17,7 +17,6 @@ public class Config {
         return LOGIN_PREFIX + UUID.randomUUID().toString().substring(0, 8);
     }
 
-
     // Для OrderCreateTest
 
     public static final String ORDERS_PATH = "/api/v1/orders";

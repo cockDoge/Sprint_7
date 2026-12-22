@@ -1,3 +1,5 @@
+package Supports;
+
 import java.util.UUID;
 
 public class Config {

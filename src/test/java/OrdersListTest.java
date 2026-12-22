@@ -1,7 +1,9 @@
+import Supports.Config;
+import io.qameta.allure.Description;
 import io.qameta.allure.Step;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import io.qameta.allure.Description;
+import org.apache.http.HttpStatus;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -23,7 +25,7 @@ public class OrdersListTest {
     public void orderListIsReturned() {
         getOrders()
                 .then()
-                .statusCode(200)
+                .statusCode(HttpStatus.SC_OK)
                 .body("orders", instanceOf(List.class));
     }
 
@@ -32,7 +34,7 @@ public class OrdersListTest {
     public void ordersListWithNonExistentCourierID() {
         getOrdersWithCourierID(99999999)
                 .then()
-                .statusCode(404)
+                .statusCode(HttpStatus.SC_NOT_FOUND)
                 .body("message", equalTo("Курьер с идентификатором 99999999 не найден"));
     }
 
@@ -53,5 +55,3 @@ public class OrdersListTest {
                 .get(Config.ORDERS_PATH);
     }
 }
-
-
